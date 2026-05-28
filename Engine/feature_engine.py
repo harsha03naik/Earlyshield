@@ -5,7 +5,7 @@ import time
 from collections import defaultdict
 
 # UPGRADE 1: Sliding Time-Window Detection
-WINDOW_SECONDS = 5
+WINDOW_SECONDS = 20
 
 def calculate_entropy(data):
 
