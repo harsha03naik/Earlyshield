@@ -1,0 +1,2 @@
+{"time": 1778649958.0589545, "pid": 10048, "process_name": "python.exe", "features": {"write_rate": 248.0, "rename_rate": 79.0, "entropy": 4.631970969601547, "process_name": "python.exe"}, "risk": 75, "prediction": 1, "probability": 0.94, "action": "self_protection_skip"}
+{"time": 1778650030.693898, "pid": 16900, "process_name": "python.exe", "features": {"write_rate": 245.0, "rename_rate": 79.0, "entropy": 4.631497750770491, "process_name": "python.exe"}, "risk": 75, "prediction": 1, "probability": 0.93, "action": "self_protection_skip"}

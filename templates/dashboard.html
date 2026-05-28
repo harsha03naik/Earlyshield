@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EARLYSHIELD Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h2>🛡️ EARLYSHIELD Live Dashboard</h2>
+
+<h3 id="status">Loading...</h3>
+
+<p>Total Events: <span id="events">0</span></p>
+<p>Detections: <span id="detections">0</span></p>
+
+<p>Risk Level: <span id="risk">0</span></p>
+
+<p id="severity"></p>
+
+<canvas id="chart" width="600" height="200"></canvas>
+
+<audio id="alertSound" src="https://www.soundjay.com/buttons/beep-01a.mp3"></audio>
+
+<script>
+let chart;
+
+function updateUI(data) {
+
+    document.getElementById("events").innerText = data.events;
+    document.getElementById("detections").innerText = data.detections;
+    document.getElementById("risk").innerText = data.latest_risk;
+
+    let severity = document.getElementById("severity");
+
+    if (data.latest_risk < 20) {
+        severity.innerHTML = "<span style='color:green'>LOW RISK</span>";
+    } else if (data.latest_risk < 40) {
+        severity.innerHTML = "<span style='color:orange'>MEDIUM RISK</span>";
+    } else {
+        severity.innerHTML = "<span style='color:red'>🚨 HIGH RISK</span>";
+
+        // play alert sound
+        document.getElementById("alertSound").play();
+    }
+
+    // chart update
+    if (!chart) {
+        const ctx = document.getElementById('chart').getContext('2d');
+
+        chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data.risk_series.map((_, i) => i),
+                datasets: [{
+                    label: 'Risk Over Time',
+                    data: data.risk_series,
+                    borderWidth: 2
+                }]
+            }
+        });
+    } else {
+        chart.data.labels = data.risk_series.map((_, i) => i);
+        chart.data.datasets[0].data = data.risk_series;
+        chart.update();
+    }
+}
+
+// AUTO REFRESH EVERY 2 SECONDS
+setInterval(() => {
+    fetch('/data')
+        .then(res => res.json())
+        .then(data => updateUI(data));
+}, 2000);
+</script>
+
+</body>
+</html>

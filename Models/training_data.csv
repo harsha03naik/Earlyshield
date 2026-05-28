@@ -1,0 +1,5 @@
+write_rate,rename_rate,entropy,label
+10,1,2.5,0
+15,2,3.0,0
+80,40,5.5,1
+100,50,6.0,1
